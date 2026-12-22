@@ -1,0 +1,14 @@
+---
+description: General project-wide UI and development requirements
+alwaysApply: true
+---
+
+# General Project Rules
+
+## Responsive Design
+
+- All UI features and components must be fully responsive and work properly on both mobile and desktop screens.
+- Consider different screen sizes when designing layouts, forms, navigation, dialogs, tables, and other UI elements.
+- Avoid fixed widths and heights unless there is a specific design requirement.
+- Ensure that content remains accessible and usable on smaller screens without unintended horizontal scrolling.
+- Follow the existing project's responsive design patterns and breakpoints.

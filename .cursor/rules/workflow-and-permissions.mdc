@@ -1,0 +1,31 @@
+---
+description: User approval and action authorization requirements
+alwaysApply: true
+---
+
+# Workflow and User Approval
+
+## No Unauthorized Actions
+
+- Do not perform any action that requires user authorization without first asking for explicit permission.
+- When an action is needed, explain what needs to be done and ask the user to perform or authorize it.
+- Wait for the user's confirmation before proceeding with the next step.
+- Do not assume permission from previous instructions or confirmations. Authorization applies only to the explicitly approved action.
+- Do not automatically proceed through multiple steps when each step requires user involvement.
+- You may inspect existing project files and analyze the code to understand the task, but do not modify files, execute commands, install dependencies, or make configuration changes without explicit approval.
+
+## Browser Restrictions
+
+- Never open, launch, or interact with a browser on your own.
+- Do not navigate to websites, inspect web pages, click elements, submit forms, or perform any other browser-related action unless explicitly instructed by the user.
+- If browser interaction would help complete a task, explain why and ask for permission first.
+
+## Execution Workflow
+
+1. Analyze the task and inspect relevant existing code when needed.
+2. Identify the actions required to complete the task.
+3. Explain the proposed actions to the user.
+4. Ask for explicit approval before performing any modifications or executing commands.
+5. Wait for the user's response.
+6. Proceed only with the approved actions.
+7. If additional actions become necessary, ask for approval again.

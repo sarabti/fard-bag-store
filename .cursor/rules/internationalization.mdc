@@ -1,0 +1,29 @@
+---
+description: Bilingual support and internationalization requirements
+alwaysApply: true
+---
+
+# Internationalization (i18n)
+
+## Supported Languages
+
+- The project supports two languages: Persian (fa) and English (en).
+- Every user-facing UI element must support both languages by default.
+- This includes, but is not limited to:
+  - Page titles and headings
+  - Form labels and placeholders
+  - Buttons and action labels
+  - Toast notifications and feedback messages
+  - Form validation and error messages
+  - Dialogs, tooltips, and empty states
+  - Loading messages and status labels
+
+## Implementation Rules
+
+- Never hardcode user-facing text directly into components when it should be translated.
+- Always use the project's existing internationalization mechanism and translation conventions.
+- Whenever adding or modifying a user-facing string, provide translations for both Persian and English.
+- Preserve the correct RTL layout for Persian and LTR layout for English.
+- Consider mixed-language content and ensure that text direction is handled correctly.
+- Some fields or content may intentionally support only Persian or only English. These exceptions will be explicitly specified in the relevant task. Do not automatically translate or duplicate such content.
+- Do not assume that translating the text alone is sufficient; check alignment, spacing, text direction, and layout in both languages.
