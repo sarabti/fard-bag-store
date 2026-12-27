@@ -9,6 +9,18 @@ alwaysApply: true
 
 - All UI features and components must be fully responsive and work properly on both mobile and desktop screens.
 - Consider different screen sizes when designing layouts, forms, navigation, dialogs, tables, and other UI elements.
-- Avoid fixed widths and heights unless there is a specific design requirement.
 - Ensure that content remains accessible and usable on smaller screens without unintended horizontal scrolling.
 - Follow the existing project's responsive design patterns and breakpoints.
+
+## Project Configuration & Documentation
+
+- Whenever adding or modifying project configuration for development or production, update `README.md` with the related setup and execution commands.
+- Include relevant commands for:
+  - Environment variables and key/secret generation.
+  - Docker and Docker Compose.
+  - Database setup and initialization.
+  - Database migrations and seeding.
+  - Build, deployment, and other environment-specific configuration.
+- Document commands in the correct execution order, from initial setup to running the project.
+- Keep instructions concise, clear, and easy to follow at a glance.
+- Ensure the README always reflects the current project configuration.
