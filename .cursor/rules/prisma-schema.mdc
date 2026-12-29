@@ -1,0 +1,17 @@
+---
+description: Prisma schema, migration, and seed conventions
+globs: prisma/**,prisma7.config.ts,src/lib/prisma.ts,src/generated/prisma/**
+alwaysApply: false
+---
+
+# Prisma Schema
+
+Add these files only when the task asks for them.
+
+- Models live in `prisma/schema.prisma`.
+- Migrations live in `prisma/migrations/`.
+- Seeders, when added, live in `prisma/seed.ts`.
+- After schema changes, run `make db-generate`.
+- Use Prisma migrations. Do not change production tables by hand.
+- Local and server test databases may be seeded. Production must not be seeded.
+- Keep `DATABASE_URL` as the Prisma connection string. On the server, seed and test commands must use `DATABASE_URL_TEST`.

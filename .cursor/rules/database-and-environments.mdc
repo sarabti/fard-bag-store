@@ -1,0 +1,15 @@
+---
+description: Database, environment, and deploy configuration rules
+alwaysApply: true
+---
+
+# Database and Environments
+
+- Keep local and server steps aligned. Prefer `make` targets over one-off Docker commands.
+- Local uses `.env` and `docker-compose.yml`. The server uses `.env.production` and `docker-compose.prod.yml`.
+- Never commit `.env` or `.env.production`. Update `.env.example` and `.env.production.example` when variables change.
+- Next.js runs on the host and connects with `DATABASE_URL`. Do not dockerize the app unless asked.
+- Production Postgres must stay bound to `127.0.0.1`. Do not publish server database ports to the internet.
+- Do not point local development at the production database. Use the laptop database or the server test database.
+- When migrations are added, run them on local, server test, and server production. When seeders are added, run them on local and server test only.
+- After changing Compose, env, Makefile, or database setup, update `README.md` with the exact commands in execution order.

@@ -1,0 +1,33 @@
+---
+description: Where application files, types, and modules belong
+alwaysApply: true
+---
+
+# Project Structure
+
+Keep new code in the existing folders. Do not add layers the project does not need yet.
+
+## Folders
+
+- `src/app/[locale]/` — pages, layouts, and route handlers
+- `src/components/` — shared UI
+- `src/components/ui/` — shadcn primitives only
+- `src/lib/` — shared server/client helpers (`prisma.ts`, `utils.ts`)
+- `src/i18n/` — locale routing and request config
+- `messages/` — `en.json` and `fa.json`
+- `prisma/` — schema, and later migrations and seeders
+- `src/generated/prisma/` — generated Prisma Client; do not edit
+
+## Types
+
+- Colocate a type with the file that owns it when only that file uses it.
+- Put shared app types in `src/types/`.
+- Put feature types next to that feature, for example `src/lib/products.ts` or `src/components/product/types.ts`.
+- Import Prisma model types from `@/generated/prisma/client`. Do not copy those shapes into hand-written interfaces.
+- Do not create `src/types` until a type is shared by more than one feature.
+
+## Data access
+
+- Read and write the database only on the server through `@/lib/prisma`.
+- Do not import `@/lib/prisma` or `server-only` modules into Client Components.
+- Keep queries in `src/lib/` or in Server Components / route handlers. Do not query Postgres from the browser.

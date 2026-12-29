@@ -1,36 +1,165 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Fard Bag Store
 
-## Getting Started
+Next.js storefront with Persian (`fa`) and English (`en`) support.
 
-First, run the development server:
+Next.js runs on the host. PostgreSQL runs in Docker.
+
+## Prerequisites
+
+- Node.js 20.19+
+- Docker and Docker Compose
+- `make`
+
+## Local
+
+1. Install dependencies and generate Prisma Client:
+
+```bash
+npm install
+```
+
+2. Create the local env file:
+
+```bash
+cp .env.example .env
+```
+
+3. Pull and start Postgres:
+
+```bash
+make db-pull
+make db-up
+```
+
+4. Confirm the container is healthy:
+
+```bash
+make db-status
+```
+
+5. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Default local `DATABASE_URL`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+postgresql://fard:fard@localhost:5432/fard_bag_store?schema=public
+```
 
-## Learn More
+## Production
 
-To learn more about Next.js, take a look at the following resources:
+On the server:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Install dependencies and generate Prisma Client:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm install
+```
 
-## Deploy on Vercel
+2. Create the server env file:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+cp .env.production.example .env.production
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. Set strong values for `POSTGRES_PROD_PASSWORD` and `POSTGRES_TEST_PASSWORD`. Update `DATABASE_URL` and `DATABASE_URL_TEST` to match. Generate a password with:
+
+```bash
+openssl rand -base64 32
+```
+
+If a password contains `@`, `:`, `/`, `?`, `#`, `[`, `]`, or `%`, URL-encode it in the connection strings.
+
+4. Pull and start production and test Postgres:
+
+```bash
+make db-pull APP_ENV=production
+make db-up APP_ENV=production
+```
+
+5. Confirm both containers are healthy:
+
+```bash
+make db-status APP_ENV=production
+```
+
+6. Build and start the app:
+
+```bash
+npm run build
+npm run start
+```
+
+The deployed app uses `DATABASE_URL` and must point at the production database.
+
+Server Postgres ports are bound to `127.0.0.1` only.
+
+## Laptop access to the server test database
+
+Do not connect local development to the production database.
+
+On the laptop:
+
+```bash
+ssh -L 5433:127.0.0.1:5433 user@your-server
+```
+
+Then set the laptop `DATABASE_URL` to the server test database, using the tunnel port:
+
+```text
+postgresql://fard_test:<POSTGRES_TEST_PASSWORD>@127.0.0.1:5433/fard_bag_store_test?schema=public
+```
+
+Keep the laptop Docker Postgres on `5432` if it is running.
+
+## Database commands
+
+Local:
+
+```bash
+make db-pull
+make db-up
+make db-status
+make db-logs
+make db-psql
+make db-down
+make db-generate
+```
+
+Production:
+
+```bash
+make db-pull APP_ENV=production
+make db-up APP_ENV=production
+make db-status APP_ENV=production
+make db-logs APP_ENV=production
+make db-psql APP_ENV=production
+make db-psql-test APP_ENV=production
+make db-down APP_ENV=production
+```
+
+`make db-down` keeps data. To delete local data:
+
+```bash
+docker compose down -v
+```
+
+To delete server data:
+
+```bash
+docker compose --env-file .env.production -f docker-compose.prod.yml down -v
+```
+
+## App scripts
+
+```bash
+npm run dev
+npm run build
+npm run start
+npm run lint
+```
